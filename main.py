@@ -18,6 +18,8 @@ LINE = (
 def main() -> None:
     if "\n" in LINE or "\r" in LINE:
         raise ValueError("entry must be a single line")
+    if LINE != LINE.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     if not 1 <= len(LINE) <= 140:
         raise ValueError(f"entry must be 1..140 characters, got {len(LINE)}")
 
